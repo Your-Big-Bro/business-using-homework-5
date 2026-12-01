@@ -139,43 +139,6 @@ models/                 сохраненные модели
 artifacts/              отчеты, графики, скриншоты, метрики
 ```
 
-## Быстрый старт
-
-```powershell
-# 1. зависимости (локально, системный Python не затрагивается)
-python -m pip install --target .pylibs -r requirements.txt
-
-# 2. снять проверку версии Python в PyCaret (на 3.12 иначе не импортируется)
-python tools/patch_pycaret.py
-
-# 3. подготовка данных и анализ дрифта
-$env:PYTHONPATH = "$PWD\.pylibs;$PWD"
-python -m src.data
-python -m src.drift
-
-# 4. параметры эксперимента
-copy .env.example .env
-```
-
-Дальше по шагам:
-
-```powershell
-python -m src.train_pycaret      # AutoML и логирование в MLflow
-python -m src.register_model     # регистрация версий и стадии
-python app.py                    # Flask-роутер на порту 8000
-python tools/generate_traffic.py --requests 2000
-python -m src.ab_analysis        # метрики, тесты, вердикт
-```
-
-Airflow:
-
-```powershell
-docker compose build
-docker compose up -d
-# UI: http://127.0.0.1:8080, логин admin
-docker exec dz5-airflow airflow dags trigger credit_retraining_pipeline
-```
-
 ## Ограничения
 
 - Дрифт синтетический: возраст плюс 5 лет и снижение доли дефолтов до 7.9 процента.
