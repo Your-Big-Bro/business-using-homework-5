@@ -1,5 +1,5 @@
 {
-  "computed_at": "2026-12-01T10:59:55+00:00",
+  "computed_at": "2026-12-01T12:43:21+00:00",
   "reference_rows": 1000,
   "current_rows": 228,
   "psi_threshold": 0.2,
@@ -29,7 +29,7 @@
       "drifted": false,
       "interpretation": "стабильно",
       "chi2_stat": 17.4093,
-      "chi2_pvalue": 0.3596001238830455,
+      "chi2_pvalue": 0.3596001238830456,
       "chi2_significant": false
     },
     "purpose": {
@@ -83,7 +83,7 @@
       "drifted": false,
       "interpretation": "стабильно",
       "chi2_stat": 12.0208,
-      "chi2_pvalue": 0.21214191298281854,
+      "chi2_pvalue": 0.2121419129828185,
       "chi2_significant": false
     },
     "other_parties": {
@@ -110,7 +110,7 @@
       "drifted": false,
       "interpretation": "стабильно",
       "chi2_stat": 15.4507,
-      "chi2_pvalue": 0.07927714146732291,
+      "chi2_pvalue": 0.0792771414673229,
       "chi2_significant": false
     },
     "age": {
