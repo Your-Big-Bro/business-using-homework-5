@@ -50,7 +50,7 @@ from src.config import (
 
 ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "demo-token")
 LOG_FIELDS = [
-    "timestamp", "user_id", "group", "model_stage", "model_version",
+    "timestamp", "request_id", "user_id", "group", "model_stage", "model_version",
     "features", "prediction", "probability", "latency_ms",
 ]
 
@@ -146,6 +146,7 @@ def predict():
         return jsonify({"error": "нужен объект features с признаками клиента"}), 400
 
     user_id = payload.get("user_id", payload.get("id"))
+    request_id = payload.get("request_id", "")
     group = _route(user_id)
     stage = "Production" if group == "A" else "Staging"
 
@@ -161,6 +162,7 @@ def predict():
 
     _log_row({
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "request_id": request_id,
         "user_id": user_id if user_id is not None else "",
         "group": group,
         "model_stage": stage,
@@ -172,6 +174,7 @@ def predict():
     })
 
     return jsonify({
+        "request_id": request_id,
         "group": group,
         "model_stage": stage,
         "model_version": _models[stage]["version"],
