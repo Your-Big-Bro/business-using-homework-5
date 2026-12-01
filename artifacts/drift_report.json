@@ -1,0 +1,207 @@
+{
+  "computed_at": "2026-12-01T10:11:09+00:00",
+  "reference_rows": 1000,
+  "current_rows": 228,
+  "psi_threshold": 0.2,
+  "ks_alpha": 0.05,
+  "features": {
+    "checking_status": {
+      "type": "categorical",
+      "psi": 0.0262,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "chi2_stat": 7.4566,
+      "chi2_pvalue": 0.5896885427585633,
+      "chi2_significant": false
+    },
+    "duration": {
+      "type": "numeric",
+      "psi": 0.0322,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "ks_stat": 0.0551,
+      "ks_pvalue": 0.6026742559181527,
+      "ks_significant": false
+    },
+    "credit_history": {
+      "type": "categorical",
+      "psi": 0.0337,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "chi2_stat": 17.4093,
+      "chi2_pvalue": 0.3596001238830456,
+      "chi2_significant": false
+    },
+    "purpose": {
+      "type": "categorical",
+      "psi": 0.0434,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "chi2_stat": 134.0556,
+      "chi2_pvalue": 0.00019288603803004653,
+      "chi2_significant": true
+    },
+    "credit_amount": {
+      "type": "numeric",
+      "psi": 0.0459,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "ks_stat": 0.0651,
+      "ks_pvalue": 0.3914003074311266,
+      "ks_significant": false
+    },
+    "savings_status": {
+      "type": "categorical",
+      "psi": 0.0205,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "chi2_stat": 14.436,
+      "chi2_pvalue": 0.5662693359770109,
+      "chi2_significant": false
+    },
+    "employment": {
+      "type": "categorical",
+      "psi": 0.0241,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "chi2_stat": 8.274,
+      "chi2_pvalue": 0.9402863367962445,
+      "chi2_significant": false
+    },
+    "installment_commitment": {
+      "type": "numeric",
+      "psi": 0.0066,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "ks_stat": 0.0381,
+      "ks_pvalue": 0.9397150751734951,
+      "ks_significant": false
+    },
+    "personal_status": {
+      "type": "categorical",
+      "psi": 0.0056,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "chi2_stat": 12.0208,
+      "chi2_pvalue": 0.2121419129828185,
+      "chi2_significant": false
+    },
+    "other_parties": {
+      "type": "categorical",
+      "psi": 0.012,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "chi2_stat": 1.2684,
+      "chi2_pvalue": 0.8667093637482256,
+      "chi2_significant": false
+    },
+    "residence_since": {
+      "type": "numeric",
+      "psi": 0.008,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "ks_stat": 0.0475,
+      "ks_pvalue": 0.7743839247938947,
+      "ks_significant": false
+    },
+    "property_magnitude": {
+      "type": "categorical",
+      "psi": 0.0038,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "chi2_stat": 15.4507,
+      "chi2_pvalue": 0.0792771414673229,
+      "chi2_significant": false
+    },
+    "age": {
+      "type": "numeric",
+      "psi": 0.8197,
+      "drifted": true,
+      "interpretation": "значительный сдвиг",
+      "ks_stat": 0.2471,
+      "ks_pvalue": 1.8321527434420602e-10,
+      "ks_significant": true
+    },
+    "other_payment_plans": {
+      "type": "categorical",
+      "psi": 0.0201,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "chi2_stat": 3.6486,
+      "chi2_pvalue": 0.4556475051787291,
+      "chi2_significant": false
+    },
+    "housing": {
+      "type": "categorical",
+      "psi": 0.0015,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "chi2_stat": 1.308,
+      "chi2_pvalue": 0.8600156567344033,
+      "chi2_significant": false
+    },
+    "existing_credits": {
+      "type": "numeric",
+      "psi": 0.0009,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "ks_stat": 0.0274,
+      "ks_pvalue": 0.9983079162315522,
+      "ks_significant": false
+    },
+    "job": {
+      "type": "categorical",
+      "psi": 0.0118,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "chi2_stat": 6.9536,
+      "chi2_pvalue": 0.6419508251890418,
+      "chi2_significant": false
+    },
+    "num_dependents": {
+      "type": "numeric",
+      "psi": 0.0,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "ks_stat": 0.0015,
+      "ks_pvalue": 1.0,
+      "ks_significant": false
+    },
+    "own_telephone": {
+      "type": "categorical",
+      "psi": 0.0001,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "chi2_stat": 0.0051,
+      "chi2_pvalue": 0.9433171431770234,
+      "chi2_significant": false
+    },
+    "foreign_worker": {
+      "type": "categorical",
+      "psi": 0.0012,
+      "drifted": false,
+      "interpretation": "стабильно",
+      "chi2_stat": 0.0,
+      "chi2_pvalue": 1.0,
+      "chi2_significant": false
+    },
+    "target": {
+      "type": "categorical",
+      "psi": 0.3558,
+      "drifted": true,
+      "interpretation": "значительный сдвиг",
+      "chi2_stat": 0.0475,
+      "chi2_pvalue": 0.827523870102954,
+      "chi2_significant": false
+    }
+  },
+  "drifted_features": [
+    "age",
+    "target"
+  ],
+  "drifted_share": 0.0952,
+  "max_psi_feature": "age",
+  "max_psi": 0.8197,
+  "needs_retraining": true,
+  "decision_reason": "PSI признака age = 0.8197 превышает порог 0.2"
+}
