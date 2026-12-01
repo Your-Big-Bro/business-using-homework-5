@@ -1,0 +1,34 @@
+# Запуск Airflow для проекта.
+#
+#   docker compose build          собрать образ с зависимостями
+#   docker compose up -d          поднять Airflow (UI на http://127.0.0.1:8080)
+#   docker compose logs -f        смотреть логи
+#   docker compose down           остановить
+#
+# Логин и пароль администратора Airflow печатает при первом старте,
+# их же можно посмотреть командой:
+#   docker compose exec airflow cat /opt/airflow/simple_auth_manager_passwords.json
+services:
+  airflow:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
+    image: dz5-airflow:latest
+    container_name: dz5-airflow
+    command: >
+      bash -c "airflow db migrate &&
+               airflow standalone"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/project/dags
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/project/.airflow/airflow.db
+      AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "True"
+      PYTHONPATH: /opt/airflow/project
+      # путь к MLflow внутри контейнера
+      MLFLOW_TRACKING_URI: sqlite:////opt/airflow/project/mlflow.db
+    volumes:
+      - ./:/opt/airflow/project
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped

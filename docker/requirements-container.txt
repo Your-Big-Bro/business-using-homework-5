@@ -1,0 +1,14 @@
+# Зависимости, которые нужны задачам DAG внутри контейнера Airflow.
+# Версии совпадают с requirements.txt проекта, чтобы модель вела себя одинаково.
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.11.4
+scikit-learn==1.4.2
+matplotlib==3.7.5
+pycaret==3.3.2
+mlflow==2.17.2
+catboost==1.2.10
+# MLflow 2.17 требует SQLAlchemy 1.4, Airflow 2.10 тоже ограничивает ее версией ниже 2
+sqlalchemy==1.4.54
+alembic==1.13.3
+python-dotenv==1.0.1

@@ -35,3 +35,7 @@ desktop.ini
 
 # Служебные файлы CatBoost
 catboost_info/
+
+# Airflow: локальная база и логи
+.airflow/
+logs/airflow/
