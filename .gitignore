@@ -32,3 +32,6 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Служебные файлы CatBoost
+catboost_info/

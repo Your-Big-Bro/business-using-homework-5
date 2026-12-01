@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-12-01T10:38:41+00:00",
+  "model_name": "credit-g-model",
+  "staging_tolerance": 0.95,
+  "baseline": {
+    "version": "1",
+    "metrics": {
+      "f1": 0.5932
+    }
+  },
+  "candidate": {
+    "version": "2",
+    "metrics": {
+      "accuracy": 0.748,
+      "precision": 0.5125,
+      "recall": 0.6406,
+      "f1": 0.5694,
+      "roc_auc": 0.7695
+    },
+    "passed_gate": true
+  },
+  "versions": [
+    {
+      "version": 2,
+      "stage": "Staging",
+      "role": "candidate",
+      "f1": "0.5694",
+      "run_id": "5537c01dc4934ba6bfb6ad6e45c127cc"
+    },
+    {
+      "version": 1,
+      "stage": "Production",
+      "role": "baseline",
+      "f1": "0.5932",
+      "run_id": "e240b511ed5f428cab8e06db0833ca82"
+    }
+  ]
+}

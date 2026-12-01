@@ -83,6 +83,8 @@ def main() -> int:
     train_df, test_df = train_test_split(
         data, test_size=0.2, random_state=RANDOM_STATE, stratify=data[TARGET]
     )
+    # Отложенную выборку сохраняем: на ней же сравниваем кандидата с текущей моделью
+    test_df.to_csv(ARTIFACTS_DIR / "holdout.csv", index=False)
     print(f"данные: всего {len(data)}, train {len(train_df)}, test {len(test_df)}, "
           f"доля bad {data[TARGET].mean():.1%}")
 
