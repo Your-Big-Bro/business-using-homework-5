@@ -117,17 +117,6 @@ docker compose up -d
 docker exec dz5-airflow airflow dags trigger credit_retraining_pipeline
 ```
 
-## Особенности окружения
-
-- **PyCaret 3.3.2 и Python 3.12.** Библиотека формально поддерживает 3.9-3.11 и падает
-  на импорте. Фактически работает, поэтому проверка версии снимается скриптом
-  `tools/patch_pycaret.py`. В Docker используется Python 3.11, там патч не нужен.
-- **Жесткие пины.** PyCaret требует numpy ниже 1.27, pandas ниже 2.2, matplotlib ниже 3.8,
-  scikit-learn 1.4.x. MLflow 2.17 требует SQLAlchemy 1.4 и packaging ниже 25.
-  Все версии зафиксированы в `requirements.txt`.
-- **Возможности реестра.** Стадии Staging и Production используются по заданию, хотя
-  MLflow считает их устаревшими (в 3.x удалены). Поэтому версия MLflow зафиксирована на 2.17.
-
 ## Ограничения
 
 - Дрифт синтетический: возраст плюс 5 лет и снижение доли дефолтов до 7.9 процента.
