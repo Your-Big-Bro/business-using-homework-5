@@ -1,0 +1,78 @@
+{
+  "trained_at": "2026-12-01T10:25:57+00:00",
+  "train_rows": 982,
+  "test_rows": 246,
+  "train_positive_share": 0.2587,
+  "best_model": "GaussianNB",
+  "best_model_params": {
+    "priors": "None",
+    "var_smoothing": "1e-09"
+  },
+  "models_compared": 13,
+  "cv_leaderboard": [
+    {
+      "model": "Naive Bayes",
+      "F1": 0.5617
+    },
+    {
+      "model": "Extra Trees Classifier",
+      "F1": 0.5375
+    },
+    {
+      "model": "Gradient Boosting Classifier",
+      "F1": 0.5082
+    },
+    {
+      "model": "Linear Discriminant Analysis",
+      "F1": 0.5079
+    },
+    {
+      "model": "Logistic Regression",
+      "F1": 0.4988
+    },
+    {
+      "model": "Ada Boost Classifier",
+      "F1": 0.4952
+    },
+    {
+      "model": "Ridge Classifier",
+      "F1": 0.4761
+    },
+    {
+      "model": "Random Forest Classifier",
+      "F1": 0.4494
+    },
+    {
+      "model": "Decision Tree Classifier",
+      "F1": 0.4265
+    },
+    {
+      "model": "Quadratic Discriminant Analysis",
+      "F1": 0.4174
+    },
+    {
+      "model": "K Neighbors Classifier",
+      "F1": 0.2797
+    },
+    {
+      "model": "SVM - Linear Kernel",
+      "F1": 0.1648
+    },
+    {
+      "model": "Dummy Classifier",
+      "F1": 0.0
+    }
+  ],
+  "holdout_metrics": {
+    "rows": 246,
+    "positive_share": 0.2602,
+    "accuracy": 0.748,
+    "precision": 0.5125,
+    "recall": 0.6406,
+    "f1": 0.5694,
+    "roc_auc": 0.7684
+  },
+  "model_path": "models\\best_model_pycaret.pkl",
+  "mlflow_tracking_uri": "sqlite:///C:/Users/Dimanowski/Documents/deepseek-harness/default-workspace/Бизнес применение МО/Итоговое задание - ДЗ 5/mlflow.db",
+  "mlflow_experiment": "credit-g-retraining"
+}
