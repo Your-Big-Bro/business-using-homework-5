@@ -162,11 +162,8 @@ def _plot_probabilities(data: pd.DataFrame) -> None:
     plt.close(fig)
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--promote", action="store_true", help="перевести победителя в Production")
-    args = parser.parse_args()
-
+def analyze(promote: bool = False) -> dict:
+    """Считает метрики и тесты, сохраняет артефакты, возвращает результат."""
     data = _load()
     metrics = {group: _group_metrics(data, group) for group in ("A", "B")}
     tests = _tests(data, metrics)
@@ -183,7 +180,6 @@ def main() -> int:
         decision = "оставить A: F1 у модели B не выше"
     else:
         decision = "оставить A: рост F1 не перекрывает рост доли плохих одобрений"
-    kill = decision.startswith("перевести")
 
     _plot_metrics(metrics)
     _plot_business(metrics)
@@ -201,7 +197,7 @@ def main() -> int:
         "promoted": False,
     }
 
-    if args.promote and kill:
+    if promote and decision.startswith("перевести"):
         from src.register_model import promote_to_production
 
         promote_to_production("2")
@@ -209,17 +205,28 @@ def main() -> int:
 
     with open(ARTIFACTS_DIR / "ab_results.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
+    return result
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--promote", action="store_true", help="перевести победителя в Production")
+    args = parser.parse_args()
+
+    result = analyze(promote=args.promote)
+    metrics = result["groups"]
+    tests = result["tests"]
 
     print(f"заявок в анализе: {result['requests_total']}")
     for group in ("A", "B"):
         m = metrics[group]
         print(f"  {group}: n={m['requests']}, accuracy={m['accuracy']}, f1={m['f1']}, "
               f"одобрений={m['approval_rate']:.3f}, дефолтов среди одобренных={m['bad_approval_rate']:.3f}")
-    print(f"разница F1 (B - A): {f1_gain:+.4f}")
+    print(f"разница F1 (B - A): {result['f1_delta_b_minus_a']:+.4f}")
     print(f"хи-квадрат по правильности: p = {tests['accuracy_pvalue']:.4f}")
     print(f"хи-квадрат по одобрениям:   p = {tests['approval_pvalue']:.4f}")
     print(f"t-тест по вероятностям:     p = {tests['probability_pvalue']:.4f}")
-    print(f"вердикт: {decision}")
+    print(f"вердикт: {result['decision']}")
     print("файлы: artifacts/ab_results.json, artifacts/figures/ab_*.png")
     return 0
 

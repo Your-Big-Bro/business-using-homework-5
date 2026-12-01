@@ -1,5 +1,5 @@
 {
-  "trained_at": "2026-12-01T11:00:46+00:00",
+  "trained_at": "2026-12-01T11:46:33+00:00",
   "train_rows": 982,
   "test_rows": 246,
   "train_positive_share": 0.2587,
@@ -8,7 +8,7 @@
     "priors": "None",
     "var_smoothing": "1e-09"
   },
-  "models_compared": 15,
+  "models_compared": 14,
   "cv_leaderboard": [
     {
       "model": "Naive Bayes",
@@ -19,12 +19,8 @@
       "F1": 0.5375
     },
     {
-      "model": "Light Gradient Boosting Machine",
-      "F1": 0.5216
-    },
-    {
       "model": "Gradient Boosting Classifier",
-      "F1": 0.5093
+      "F1": 0.5082
     },
     {
       "model": "Linear Discriminant Analysis",
@@ -32,7 +28,7 @@
     },
     {
       "model": "Logistic Regression",
-      "F1": 0.4977
+      "F1": 0.4988
     },
     {
       "model": "Ada Boost Classifier",
@@ -56,7 +52,7 @@
     },
     {
       "model": "Quadratic Discriminant Analysis",
-      "F1": 0.3845
+      "F1": 0.4174
     },
     {
       "model": "K Neighbors Classifier",
@@ -80,7 +76,7 @@
     "f1": 0.5694,
     "roc_auc": 0.7684
   },
-  "model_path": "models/best_model_pycaret.pkl",
-  "mlflow_tracking_uri": "sqlite:////opt/airflow/project/mlflow.db",
+  "model_path": "models\\best_model_pycaret.pkl",
+  "mlflow_tracking_uri": "sqlite:///C:/Users/Dimanowski/Documents/deepseek-harness/default-workspace/Бизнес применение МО/Итоговое задание - ДЗ 5/mlflow.db",
   "mlflow_experiment": "credit-g-retraining"
 }

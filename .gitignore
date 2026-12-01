@@ -39,3 +39,6 @@ catboost_info/
 # Airflow: локальная база и логи
 .airflow/
 logs/airflow/
+
+# Локальное ядро Jupyter проекта
+.jupyter/
