@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-12-01T12:43:24+00:00",
+  "analyzed_at": "2026-12-01T13:01:52+00:00",
   "requests_total": 2000,
   "groups": {
     "A": {
@@ -11,7 +11,7 @@
       "approval_rate": 0.7827,
       "bad_approval_rate": 0.1432,
       "mean_probability": 0.3098,
-      "p95_latency_ms": 2.94,
+      "p95_latency_ms": 3.15,
       "true_bad_share": 0.2419
     },
     "B": {
@@ -23,7 +23,7 @@
       "approval_rate": 0.6958,
       "bad_approval_rate": 0.1564,
       "mean_probability": 0.3047,
-      "p95_latency_ms": 50.93,
+      "p95_latency_ms": 58.83,
       "true_bad_share": 0.2777
     }
   },
@@ -37,7 +37,7 @@
     "probability_ttest": 0.3585,
     "probability_pvalue": 0.7200521950152662,
     "probability_significant": false,
-    "latency_ttest": -531.4898,
+    "latency_ttest": -373.4549,
     "latency_pvalue": 0.0,
     "latency_significant": true,
     "alpha": 0.05
