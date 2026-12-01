@@ -1,0 +1,14 @@
+# Зависимости проекта ДЗ 5.
+# Версии зафиксированы под совместимость с PyCaret 3.3.2:
+# numpy < 1.27, pandas < 2.2, scipy <= 1.11.4, scikit-learn > 1.4 и < 1.5,
+# matplotlib < 3.8 (ограничение самого PyCaret).
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.11.4
+scikit-learn==1.4.2
+matplotlib==3.7.5
+pycaret==3.3.2
+mlflow==2.17.2
+flask==3.0.3
+python-dotenv==1.0.1
+requests==2.32.3

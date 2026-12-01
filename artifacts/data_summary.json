@@ -1,0 +1,28 @@
+{
+  "prepared_at": "2026-12-01T09:43:31+00:00",
+  "reference": {
+    "rows": 1000,
+    "columns": 21,
+    "positive_share": 0.3,
+    "age_mean": 35.55,
+    "age_median": 33.0
+  },
+  "current": {
+    "rows": 228,
+    "columns": 21,
+    "positive_share": 0.0789,
+    "age_mean": 41.67,
+    "age_median": 39.5
+  },
+  "target_labels": [
+    "bad",
+    "good"
+  ],
+  "dropped_from_current": [
+    "sex"
+  ],
+  "source_files": {
+    "reference": "data\\credit_g.csv",
+    "current": "data\\credit_g_drifted.csv"
+  }
+}

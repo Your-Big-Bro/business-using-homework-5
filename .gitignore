@@ -1,0 +1,34 @@
+# Локальные библиотеки проекта
+.pylibs/
+.venv/
+
+# Служебный журнал установок, в GitHub не публикуется
+INSTALL_LOG.md
+
+# Секреты и локальные настройки
+.env
+
+# MLflow: локальная база и артефакты экспериментов
+mlruns/
+mlflow.db
+mlflow-artifacts/
+
+# Логи приложения и Airflow
+logs/
+*.log
+
+# Данные A/B-теста и временные файлы
+data/ab_requests.csv
+data/current.csv
+.tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Системные файлы
+Thumbs.db
+desktop.ini
+.DS_Store
