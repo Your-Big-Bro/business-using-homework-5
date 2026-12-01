@@ -51,3 +51,8 @@ logs/airflow/
 DEMO.md
 tools/start_demo.ps1
 tools/stop_demo.ps1
+
+# Материалы для записи и уборки системы, в репозиторий не публикуются
+Video_Report_Timings.docx
+tools/cleanup_system.ps1
+tools/make_video_guide.py
